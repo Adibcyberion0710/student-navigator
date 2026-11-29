@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Navigator | Your future, in focus</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandmark">S</div><div>student<span>navigator</span></div></div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>Overview</button>
+  <button data-page="assistant"><span class="ico">✧</span>AI Study Assistant</button>
+  <button data-page="career"><span class="ico">⌁</span>Career Navigator</button>
+  <button data-page="abroad"><span class="ico">◎</span>Study Abroad</button>
+  <button data-page="ielts"><span class="ico">文</span>English Practice</button>
+  <button data-page="goals"><span class="ico">◷</span>My Goals</button>
+ </nav>
+ <div class="navlabel">PERSONAL</div>
+ <nav class="nav"><button data-page="profile"><span class="ico">◉</span>My Profile</button></nav>
+ <div class="sidebar-bottom"><div class="profile"><div class="avatar">RA</div><div><b>Raian Adib</b><small>Student workspace</small></div></div></div>
+</aside>
+<main>
+ <div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobilemenu" onclick="toggleMenu()">☰</button><div class="crumb">Workspace / <span id="crumb">Overview</span></div></div><div class="topright"><span class="status">● Prototype mode</span><div class="avatar">RA</div></div></div>
+
+ <section class="page active" id="dashboard">
+  <div class="welcome"><span class="pill">YOUR LEARNING SPACE</span><h1>Make your next move count, Raian.</h1><p>Your goals don't have to feel overwhelming. Explore a direction, take one practical step, and build momentum at your own pace.</p><button class="primary" onclick="navigate('goals')">Explore my goals →</button></div>
+  <div class="grid stats">
+   <div class="card"><div class="stat"><span class="label">Active goals</span><span class="staticon">◎</span></div><div class="num" id="goalCount">3</div><div class="label">Things you're working toward</div></div>
+   <div class="card"><div class="stat"><span class="label">Tasks completed</span><span class="staticon">✓</span></div><div class="num" id="taskCount">1</div><div class="label">Small steps add up</div></div>
+   <div class="card"><div class="stat"><span class="label">Learning areas</span><span class="staticon">✧</span></div><div class="num">4</div><div class="label">Explore at your own pace</div></div>
+   <div class="card"><div class="stat"><span class="label">Weekly focus</span><span class="staticon">◷</span></div><div class="num">2.5h</div><div class="label">Example target, editable later</div></div>
+  </div>
+  <div class="grid two">
+   <div class="card"><div class="sectionhead" style="margin:0 0 10px"><h2>Your focus areas</h2><button class="linkbtn" onclick="navigate('goals')">View goals →</button></div>
+    <div class="item"><div class="itemicon">⌘</div><div style="flex:1"><b>Strengthen CSE fundamentals</b><p>Programming, data structures and problem-solving</p><div class="progress"><span style="width:45%"></span></div></div></div>
+    <div class="item"><div class="itemicon">文</div><div style="flex:1"><b>Improve English communication</b><p>Build confidence through regular practice</p><div class="progress"><span style="width:25%"></span></div></div></div>
+    <div class="item"><div class="itemicon">✧</div><div style="flex:1"><b>Explore AI tools</b><p>Learn to use AI thoughtfully and effectively</p><div class="progress"><span style="width:60%"></span></div></div></div>
+   </div>
+   <div class="card"><div class="sectionhead" style="margin:0 0 10px"><h2>Suggested next steps</h2><span class="pill">START HERE</span></div>
+    <div class="item"><div class="itemicon">01</div><div><b>Choose one learning goal</b><p>Make your target specific and measurable.</p></div></div>
+    <div class="item"><div class="itemicon">02</div><div><b>Try a focused study session</b><p>Spend 25 minutes on one topic.</p></div></div>
+    <div class="item"><div class="itemicon">03</div><div><b>Reflect on your progress</b><p>Write down what worked and what didn't.</p></div></div>
+   </div>
+  </div>
+  <div class="sectionhead"><h2>Explore your navigator</h2><span class="muted">Choose a space to get started</span></div>
+  <div class="grid three">
+   <div class="card tile"><div class="bigico">✧</div><h3>AI Study Assistant</h3><p>Break down a topic and get a structured study approach.</p><button class="secondary" onclick="navigate('assistant')">Open assistant →</button></div>
+   <div class="card tile"><div class="bigico">⌁</div><h3>Career Navigator</h3><p>Explore technology roles based on your interests.</p><button class="secondary" onclick="navigate('career')">Explore careers →</button></div>
+   <div class="card tile"><div class="bigico">◎</div><h3>Study Abroad Guide</h3><p>Organize your early research and questions.</p><button class="secondary" onclick="navigate('abroad')">Explore options →</button></div>
+  </div>
+ </section>
+
+ <section class="page" id="assistant">
+  <h1>AI Study Assistant</h1><p class="sub">Turn a confusing topic into a clear learning plan.</p>
+  <div class="grid two">
+   <div class="card"><h2>What are you learning?</h2><p class="muted">Tell the assistant what you're stuck on.</p>
+    <div class="field"><label>Topic or question</label><textarea id="studyTopic" placeholder="e.g. Explain pointers in C with a simple example..."></textarea></div>
+    <div class="field"><label>Your current level</label><select id="studyLevel"><option>Beginner</option><option>Some understanding</option><option>Intermediate</option></select></div>
+    <button class="primary" onclick="makeStudyPlan()">Create my study plan</button>
+   </div>
+   <div class="card"><h2>Learning plan</h2><div id="studyResult" class="muted" style="margin-top:14px">Your study plan will appear here. This demo creates a structured template locally; it is not connected to a live AI model yet.</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Quick learning prompts</h2><p class="muted">Select a prompt to fill the topic box.</p><div class="choice"><button onclick="setTopic('Explain recursion in C with a simple example')">Explain recursion</button><button onclick="setTopic('Help me understand SQL joins with examples')">SQL joins</button><button onclick="setTopic('Create a beginner practice plan for data structures')">Data structures plan</button></div></div>
+ </section>
+
+ <section class="page" id="career">
+  <h1>Career Navigator</h1><p class="sub">Explore possible technology pathways. These are starting points, not career predictions.</p>
+  <div class="card"><h2>What interests you most?</h2><p class="muted">Choose an area to see a suggested exploration path.</p><div class="choice" id="careerChoices"><button class="selected" onclick="careerPick(this,'AI & Machine Learning')">AI & Machine Learning</button><button onclick="careerPick(this,'Software Development')">Software Development</button><button onclick="careerPick(this,'Data & Analytics')">Data & Analytics</button><button onclick="careerPick(this,'Cybersecurity')">Cybersecurity</button><button onclick="careerPick(this,'UI/UX & Product')">UI/UX & Product</button></div><div id="careerResult" class="resultbox"><b>AI & Machine Learning — exploration path</b><ol><li>Build a foundation in Python and programming fundamentals.</li><li>Review basic statistics, linear algebra and data handling.</li><li>Try a small beginner project using a public dataset.</li><li>Document what you learned and what you'd improve.</li></ol></div></div>
+  <div class="grid three" style="margin-top:16px"><div class="card"><span class="pill">FOUNDATION</span><h3 style="margin-top:12px">Learn the basics</h3><p class="muted">Understand the core concepts before choosing advanced tools.</p></div><div class="card"><span class="pill">PRACTICE</span><h3 style="margin-top:12px">Build something small</h3><p class="muted">A focused project is a useful way to test your interest.</p></div><div class="card"><span class="pill">REFLECT</span><h3 style="margin-top:12px">Review your fit</h3><p class="muted">Notice which tasks you enjoy and where you want to improve.</p></div></div>
+ </section>
+
+ <section class="page" id="abroad">
+  <h1>Study Abroad Guide</h1><p class="sub">Create a research checklist before making big decisions.</p>
+  <div class="grid two">
+   <div class="card"><h2>Start your research</h2><p class="muted">Use this to organize your early preferences.</p>
+    <div class="field"><label>Preferred destination</label><select id="country"><option>Not decided yet</option><option>Canada</option><option>United Kingdom</option><option>United States</option><option>Australia</option><option>Germany</option><option>Other</option></select></div>
+    <div class="field"><label>Study level</label><select id="studyType"><option>Undergraduate</option><option>Postgraduate</option><option>Short course</option><option>Not sure yet</option></select></div>
+    <div class="field"><label>Subject of interest</label><input id="subject" placeholder="e.g. Computer Science"></div>
+    <button class="primary" onclick="abroadPlan()">Create research checklist</button>
+   </div>
+   <div class="card"><h2>Your research checklist</h2><div id="abroadResult" class="muted" style="margin-top:14px">Fill in your preferences to create a checklist. Always verify admissions, visa and funding details with official sources.</div></div>
+  </div>
+ </section>
+
+ <section class="page" id="ielts">
+  <h1>English Practice</h1><p class="sub">A small vocabulary and writing exercise to build consistency.</p>
+  <div class="grid two">
+   <div class="card"><span class="pill">VOCABULARY</span><h2 style="margin-top:12px">Word of the session</h2><div style="font-size:29px;font-weight:800;margin:18px 0 4px">Concise</div><p class="muted">Giving a lot of information clearly in a few words.</p><div class="field"><label>Choose the closest meaning</label><div class="choice" id="vocabChoices"><button onclick="vocab(this,false)">Complicated</button><button onclick="vocab(this,true)">Brief and clear</button><button onclick="vocab(this,false)">Uncertain</button></div></div><div id="vocabFeedback" class="muted"></div></div>
+   <div class="card"><span class="pill">WRITING PRACTICE</span><h2 style="margin-top:12px">Express an idea</h2><p class="muted">Write 3–5 sentences about a technology you find useful and why.</p><div class="field"><textarea id="writing" placeholder="I find ... useful because ..."></textarea></div><button class="secondary" onclick="countWords()">Check word count</button><p id="wordCount" class="muted"></p></div>
+  </div>
+  <p class="footer-note">Practice activity only; this is not an official IELTS test or score assessment.</p>
+ </section>
+
+ <section class="page" id="goals">
+  <h1>My Goals</h1><p class="sub">Keep your next steps visible. Progress is saved in this page while it remains open.</p>
+  <div class="grid two">
+   <div class="card"><h2>Add a goal</h2><div class="field"><label>Goal title</label><input id="goalInput" placeholder="e.g. Practise Java for 20 minutes"></div><div class="field"><label>Category</label><select id="goalCategory"><option>Learning</option><option>Career</option><option>English</option><option>Personal</option></select></div><button class="primary" onclick="addGoal()">Add goal</button></div>
+   <div class="card"><h2>My checklist</h2><div id="goalList"><label class="task"><input type="checkbox" onchange="updateTasks(this)"><span>Review one C programming concept</span></label><label class="task"><input type="checkbox" onchange="updateTasks(this)"><span>Practise English vocabulary</span></label><label class="task"><input type="checkbox" checked onchange="updateTasks(this)"><span>Explore an AI tool thoughtfully</span></label></div></div>
+  </div>
+ </section>
+
+ <section class="page" id="profile">
+  <h1>My Profile</h1>
+  <p class="sub">Manage your personal and academic information.</p>
+
+  <div class="card profile-card">
+    <div class="profile-header">
+      <div class="avatar profile-avatar" id="profileAvatar">RA</div>
+      <div>
+        <h2 id="profileDisplayName">Raian Adib</h2>
+        <span class="muted" id="profileDisplayDepartment">Computer Science & Engineering student</span>
+      </div>
+      <span class="pill">STUDENT</span>
+    </div>
+
+    <div class="profile-divider"></div>
+
+    <div class="profile-fields">
+      <div class="field">
+        <label>Full Name</label>
+        <input id="profileName" type="text" disabled>
+      </div>
+      <div class="field">
+        <label>Email Address</label>
+        <input id="profileEmail" type="email" disabled>
+      </div>
+      <div class="field">
+        <label>University</label>
+        <input id="profileUniversity" type="text" disabled>
+      </div>
+      <div class="field">
+        <label>Department</label>
+        <input id="profileDepartment" type="text" disabled>
+      </div>
+      <div class="field">
+        <label>Academic Level</label>
+        <select id="profileLevel" disabled>
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Learning Interests</label>
+        <input id="profileInterests" type="text" disabled>
+      </div>
+      <div class="field">
+        <label>Current Focus</label>
+        <textarea id="profileFocus" disabled></textarea>
+      </div>
+    </div>
+
+    <div class="profile-actions">
+      <button class="primary" id="editProfileBtn" onclick="enableProfileEdit()">✎ Edit Profile</button>
+      <button class="primary" id="saveProfileBtn" onclick="saveProfile()" hidden>Save Changes</button>
+      <button class="secondary" id="cancelProfileBtn" onclick="cancelProfileEdit()" hidden>Cancel</button>
+    </div>
+
+    <p class="muted profile-note">Your profile information is saved in this browser.</p>
+  </div>
+ </section>
+ <div class="footer-note">Student Navigator · Independent portfolio prototype · Demo recommendations are educational starting points, not professional advice.</div>
+</main>
+</div>
+<script src="script.js"></script>
+</body></html>
